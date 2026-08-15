@@ -1,57 +1,30 @@
-# 桌面应用
+# 桌面应用 (Desktop App)
 
-Linxira Bio SDK 包含一个原生 Rust 桌面应用 (`linxira-bio-ui`)，基于 egui 构建。
+`linxira-bio-ui` 是原生 Rust 桌面应用(基于 egui/eframe,**无 WebView**),面向初学者与交互式探索。
 
-## 启动
+## 特性
+
+- **4 步分析工作流**:选择能力 → 选择输入 → 运行 → 查看结果,内置批量 RNA-seq 科研分析等预置工作流
+- **中英文切换**:界面完整双语(zh-CN / en-US),随语言切换
+- **能力感知的结果图表**:为 FASTA、FASTQ、SAM、BED 区间交集、表达矩阵、VCF、PDB 汇总等提供结果图表
+- **交互式 3D 结构查看器**(`structure.viewer.v1`):
+  - 本地 PDB/mmCIF 坐标,支持 backbone、ball-and-stick、space-filling 表示
+  - 文件本地处理;解压后 ≤128 MiB、≤100,000 原子
+  - 当前视图可原子导出为 1600×1000 PNG
+- 与 CLI 共用同一 worker 与文档源,结果与 CLI 信封一致
+
+## 运行
 
 ```bash
 cargo run -p linxira-bio-ui
+cargo run -p linxira-bio-ui -- tests/fixtures/structure-pdb-summary/alphafold-style.pdb
 ```
 
-## 界面布局
+## 文档运行时
 
-桌面应用采用左侧导航栏 + 右侧主内容区的布局：
+GUI 从运行时目录加载文档快照(`LINXIRA_BIO_DOCS_ROOT` 或可执行文件相对路径),内置 `docs_snapshot.rs` 作为回退。仓库 `scripts/embed-docs-snapshot.py` 重新生成快照,`--check` 校验新鲜度(CI 强制)。
 
-- **左侧导航栏**：页面切换、中英文切换
-- **顶部栏**：标题、许可证标识、版本号
-- **主内容区**：当前页面的内容
+## 边界
 
-## 页面功能
-
-### 数据工作台
-
-4 步分析工作流：
-
-1. **导入** — 拖拽或选择文件，支持 FASTA、FASTQ、GFF、VCF、BED、CSV、PDB 等格式
-2. **数据检查** — 自动检测格式并显示摘要统计（序列数、长度、GC 含量等）
-3. **分析** — 从 50+ 种分析能力中选择，自动匹配数据格式
-4. **结果** — 查看表格、SVG 图表，支持导出 CSV/TSV/JSON/XLSX
-
-### 结构查看器
-
-交互式 3D 蛋白质结构查看器，支持：
-- 旋转、缩放、平移
-- 残基选择和距离测量
-- PDB 和 mmCIF 格式
-- AlphaFold pLDDT 着色
-- 导出截图
-
-### 运行环境
-
-自动检测本地环境中的工具和运行时：
-- Rust、Python、R、Java
-- 生物信息学工具（samtools、bcftools 等）
-- Docker、Conda 等容器/环境管理器
-
-### 文档
-
-中英文能力参考文档，每种能力都有详细的参数说明和示例。
-
-### 许可证
-
-显示 AGPL-3.0 许可信息和第三方依赖列表。
-
-## 操作模式
-
-- **引导模式**：适合初学者，逐步引导完成分析
-- **专家模式**：适合有经验的用户，直接访问所有功能
+- mmCIF 目前是查看器输入,不是可用分析能力(`structure.mmcif.summary.v1` 提供摘要)
+- 结构分析使用 `structure.pdb.summary.v1`,支持显式 AlphaFold pLDDT 处理

@@ -16,10 +16,13 @@ Windows (x86_64)、Debian bookworm (x86_64)、Arch Linux (x86_64)。macOS 目前
 
 ### Q: 如何安装缺失的工具？
 
+生成只读的安装计划(不修改系统):
+
 ```bash
 linxira-bio environment plan scripting --json
-linxira-bio environment apply scripting --json
 ```
+
+安装执行(`environment.apply.v1`)当前保持规划状态,不可直接执行。发行包不捆绑第三方解释器、包、数据库或模型;高级分析(如 R/DESeq2、RDKit)按工作流包的依赖锁自行安装,见[[Workflow-Packs|工作流包]]。
 
 ## 使用
 

@@ -30,18 +30,23 @@ cargo build --release -p linxira-bio-cli
 linxira-bio environment audit --json
 ```
 
-输出示例：
+输出示例（简化为代表性字段）：
 
 ```json
 {
-  "arch": "x86_64",
-  "os": "windows",
-  "tools": [
-    {"name": "rustc", "available": true, "version": "1.97.1"},
-    {"name": "python", "available": true, "version": "3.10.11"},
-    {"name": "r", "available": true, "version": "4.6.1"},
-    {"name": "samtools", "available": false}
-  ]
+  "schema_version": "1",
+  "job_id": "environment-audit",
+  "capability": "environment.audit.v1",
+  "status": "ok",
+  "result": {
+    "platform": {"os": "windows", "arch": "x86_64", "supported": true},
+    "tools": [
+      {"id": "rustc", "display_name": "Rust", "category": "compiler", "available": true, "version": "1.97.1"},
+      {"id": "python", "display_name": "Python", "category": "runtime", "available": true, "version": "3.10.11"},
+      {"id": "r", "display_name": "R", "category": "runtime", "available": true, "version": "4.6.1"},
+      {"id": "samtools", "display_name": "SAMtools", "category": "native-tool", "available": false}
+    ]
+  }
 }
 ```
 
@@ -94,5 +99,5 @@ cargo run -p linxira-bio-ui
 桌面应用提供 4 步工作流：
 1. **导入数据** — 拖拽或选择文件
 2. **数据检查** — 自动检测格式和统计
-3. **选择分析** — 从 50+ 能力中选择
+3. **选择分析** — 从 115 项能力中选择
 4. **查看结果** — 表格、图表、结构查看

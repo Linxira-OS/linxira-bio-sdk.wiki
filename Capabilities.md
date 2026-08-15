@@ -1,163 +1,113 @@
-# 分析能力一览
+# 能力目录 (Capabilities)
 
-Linxira Bio SDK 提供 50+ 种分析能力，按类别分组如下。
+Linxira Bio SDK 以 `<domain>.<verb>.v1` 版本化能力契约为唯一语义契约,贯穿 CLI、worker、MCP、GUI 与 SDK。当前目录共 **115 项能力**:112 可用 (available)、2 计划中 (planned)、1 实验性 (experimental)。
 
-## 序列分析
+> 计划中的能力(`protein.af2.predict.v1`、`protein.af3.server.v1`)不可调用;实验性能力(`system.gui.v1`)仅限桌面应用。
 
-| 能力 ID | 说明 | 命令 |
-|---------|------|------|
-| `sequence.stats.v1` | 序列统计（长度、GC、N50） | `linxira-bio sequence stats <input> --json` |
-| `sequence.extract.v1` | 按 ID 或区域提取序列 | `linxira-bio sequence extract <input> --json` |
-| `sequence.translate.v1` | 核苷酸翻译为蛋白质 | `linxira-bio sequence translate <input> --json` |
-| `sequence.reverse-complement.v1` | 反向互补 | `linxira-bio sequence reverse-complement <input> --json` |
-| `sequence.kmer.count.v1` | K-mer 频率统计 | `linxira-bio sequence kmer-count <input> --json` |
-| `sequence.filter.v1` | 按条件过滤序列 | `linxira-bio sequence filter <input> --json` |
-| `sequence.merge.v1` | 合并多个 FASTA | `linxira-bio sequence merge <inputs> --json` |
-| `sequence.split.v1` | 拆分 FASTA 文件 | `linxira-bio sequence split <input> --json` |
-| `sequence.id.normalize.v1` | 序列 ID 规范化 | `linxira-bio sequence id-normalize <input> --json` |
-| `primer.epcr.v1` | 电子 PCR 引物搜索 | `linxira-bio primer epcr <input> --json` |
+## system (3)
+- `system.doctor.v1` — `linxira-bio doctor --json`
+- `system.worker.v1` — worker 作业执行
+- `system.gui.v1` (experimental) — 桌面应用
 
-## FASTQ 处理
+## environment (3)
+- `environment.audit.v1` — `linxira-bio environment audit --json`
+- `environment.plan.v1` — `linxira-bio environment plan [PROFILE] [--mode MODE] ...`
+- `environment.apply.v1` (planned) — 安装执行;保持规划,不可执行
 
-| 能力 ID | 说明 |
-|---------|------|
-| `fastq.qc.v1` | 质量控制（质量分数、碱基含量） |
-| `fastq.trim.v1` | 按质量分数修剪读段 |
-| `fastq.adapter.v1` | 接头检测与去除 |
-| `fastq.deduplicate.v1` | PCR 去重 |
+## runtime (1)
+- `runtime.catalog.v1` — `linxira-bio runtime catalog --json`
 
-## 比对分析
+## sequence (15)
+- `sequence.stats.v1` — FASTA/装配统计
+- `sequence.extract.v1` — 按 ID/区间提取
+- `sequence.filter.v1` — 长度/GC/N 过滤
+- `sequence.reverse-complement.v1`
+- `sequence.translate.v1`
+- `sequence.orf.v1`
+- `sequence.id.normalize.v1`
+- `sequence.merge.v1`
+- `sequence.split.v1`
+- `sequence.to-table.v1` / `sequence.from-table.v1`
+- `sequence.kmer.count.v1`
+- `sequence.consensus.v1`
+- `sequence.shuffle.v1`
+- `sequence.convert.biopython.v1` — Biopython 格式转换包
 
-| 能力 ID | 说明 |
-|---------|------|
-| `alignment.qc.v1` | SAM/BAM 比对质量统计 |
-| `alignment.bam-cram-qc.v1` | BAM/CRAM 质量、覆盖度 |
-| `alignment.coverage.v1` | 覆盖度分析 |
-| `alignment.short-read.v1` | 短读段比对 |
+## primer (1)
+- `primer.epcr.v1` — 电子 PCR
 
-## 注释分析
+## dataset (1)
+- `dataset.inspect.v1` — 数据识别/校验/安全预览
 
-| 能力 ID | 说明 |
-|---------|------|
-| `annotation.gxf.stats.v1` | GFF3/GTF 注释统计 |
-| `annotation.gene-position.v1` | 基因位置表提取 |
-| `annotation.gene-density.v1` | 基因密度分析 |
-| `annotation.gxf.normalize.v1` | GFF3/GTF 规范化 |
+## table (2)
+- `table.export.v1` — 导出 CSV/TSV/JSON/JSONL/XLSX
+- `table.manipulate.v1` — 筛选/整形/导出
 
-## 变异分析
+## annotation (8)
+- `annotation.gxf.stats.v1` / `annotation.gxf.normalize.v1` / `annotation.gene-position.v1` / `annotation.gxf.to-bed.v1` / `annotation.sequence.extract.v1` / `annotation.structure.visualize.v1` / `annotation.go.normalize.v1` / `annotation.eggnog.normalize.v1`
 
-| 能力 ID | 说明 |
-|---------|------|
-| `variant.stats.v1` | VCF 变异统计 |
-| `variant.filter.v1` | 按条件过滤变异 |
-| `variant.normalize.v1` | 变异规范化 |
-| `variant.compare.v1` | 变异比较 |
+## genome (1)
+- `genome.gene-density.v1`
 
-## 区间操作
+## fastq (5)
+- `fastq.qc.v1` / `fastq.trim.v1` / `fastq.adapter.v1` / `fastq.deduplicate.v1` / `fastq.subsample.v1`
 
-| 能力 ID | 说明 |
-|---------|------|
-| `interval.intersect.v1` | BED 区间交集 |
-| `interval.merge.v1` | BED 区间合并 |
-| `interval.subtract.v1` | BED 区间差集 |
-| `interval.closest.v1` | 最近区间查找 |
+## interval (4)
+- `interval.intersect.v1` / `interval.merge.v1` / `interval.subtract.v1` / `interval.closest.v1`
 
-## 表达分析
+## alignment (6)
+- `alignment.qc.v1` (SAM 文本) / `alignment.bam-cram.qc.v1` / `alignment.coverage.v1` / `alignment.bam-to-bigwig.v1` / `alignment.short-read.v1` / `alignment.long-read.v1`
 
-| 能力 ID | 说明 |
-|---------|------|
-| `expression.matrix.qc.v1` | 表达矩阵 QC |
-| `expression.pca.v1` | 主成分分析 |
-| `expression.clustered-heatmap.v1` | 聚类热图 |
-| `expression.differential.v1` | 差异表达分析 (DESeq2) |
+## variant (6)
+- `variant.stats.v1` / `variant.compare.v1` / `variant.filter.v1` / `variant.normalize.v1` / `variant.to-table.v1` / `variant.annotate.v1`
 
-## 富集分析
+## structure (7)
+- `structure.pdb.summary.v1` (含 AlphaFold pLDDT) / `structure.viewer.v1` / `structure.mmcif.summary.v1` / `structure.sequence.extract.v1` / `structure.contact-map.v1` / `structure.geometry.v1` / `structure.superpose.v1`
 
-| 能力 ID | 说明 |
-|---------|------|
-| `enrichment.go.v1` | GO 富集分析 |
-| `enrichment.kegg.v1` | KEGG 通路富集 |
-| `enrichment.gsea.v1` | 基因集富集分析 (GSEA) |
+## expression (8)
+- `expression.differential.v1` (DESeq2 包) / `expression.matrix.qc.v1` / `expression.normalize.v1` / `expression.pca.v1` / `expression.cluster.v1` / `expression.heatmap.v1` / `expression.volcano.v1` / `expression.wgcna.v1`
 
-## 序列相似性
+## set (2)
+- `set.venn.v1` / `set.upset.v1`
 
-| 能力 ID | 说明 |
-|---------|------|
-| `similarity.blast.v1` | 本地 BLAST+ |
-| `similarity.diamond.v1` | DIAMOND 蛋白搜索 |
-| `similarity.hmmer.v1` | HMMER 搜索 |
-| `similarity.reciprocal-best.v1` | 双向最佳匹配 |
+## protein (6)
+- `protein.properties.v1` / `protein.domain.parse.v1` / `protein.domain.visualize.v1` / `protein.secondary-structure.v1` / `protein.af2.predict.v1` (planned) / `protein.af3.server.v1` (planned)
 
-## 多序列比对
+## similarity (5)
+- `similarity.blast.parse.v1` / `similarity.blast.local.v1` / `similarity.diamond.v1` / `similarity.hmmer.v1` / `similarity.reciprocal.v1`
 
-| 能力 ID | 说明 |
-|---------|------|
-| `alignment.muscle.v1` | MUSCLE 5 多序列比对 |
-| `alignment.trimal.v1` | trimAl 修剪 |
+## phylogeny (4)
+- `phylogeny.tree.transform.v1` / `phylogeny.distance.v1` / `phylogeny.iqtree.v1` / `phylogeny.tree.visualize.v1`
 
-## 蛋白质分析
+## msa (2)
+- `msa.muscle.v1` / `msa.trimal.v1`
 
-| 能力 ID | 说明 |
-|---------|------|
-| `protein.properties.v1` | 物理化学性质 |
-| `protein.domains.v1` | 结构域解析 (InterProScan) |
+## motif (3)
+- `motif.meme.v1` / `motif.visualize.v1` / `motif.mast.v1`
 
-## 结构分析
+## enrichment (5)
+- `enrichment.overrepresentation.v1` / `enrichment.go.v1` / `enrichment.kegg.v1` / `enrichment.gsea.v1` / `enrichment.visualize.v1`
 
-| 能力 ID | 说明 |
-|---------|------|
-| `structure.pdb.summary.v1` | PDB 结构摘要 |
-| `structure.mmcif.summary.v1` | mmCIF 结构摘要 |
-| `structure.superpose.v1` | 结构叠加 |
-| `structure.contacts.v1` | 残基接触分析 |
-| `structure.geometry.v1` | 结构几何分析 |
+## medical (10, 研究用途)
+- `medical.cohort-table.qc.v1` / `medical.bulk-rnaseq.v1` / `medical.pathway-ruo.v1` / `medical.variant-cohort.v1` / `medical.single-cell-qc.v1`
+- `medical.pharmacogenomics.v1` — PGx 星号等位基因解读 (GRCh38 离线表)
+- `medical.spatial-transcriptomics.v1` — 10x 稀疏矩阵汇总
+- `medical.microbiome.v1` — Kraken2 + α 多样性
+- `medical.survival.v1` — Cox 比例风险模型 (R 包)
+- `medical.metabolomics.v1` — mzML 质谱峰值检测
 
-## 系统发育
+## comparative (4)
+- `comparative.mcscanx.v1` / `comparative.kaks.v1` / `comparative.synteny.visualize.v1` / `comparative.dotplot.v1`
 
-| 能力 ID | 说明 |
-|---------|------|
-| `phylogeny.tree.visualize.v1` | 系统发育树 SVG 渲染 |
-| `phylogeny.tree.normalize.v1` | Newick 规范化 |
-| `phylogeny.tree.reroot.v1` | 单叶重定根 |
+## rna (1)
+- `rna.secondary-structure.v1`
 
-## 比较基因组
+## metagenomics (1)
+- `metagenomics.classify.v1` — Kraken2 分类与丰度表
 
-| 能力 ID | 说明 |
-|---------|------|
-| `comparative.dotplot.v1` | K-mer 基因组点图 |
-| `comparative.synteny.v1` | 共线性推断 |
-| `comparative.kaks.v1` | Ka/Ks 估算 |
+## chemistry (1)
+- `chemistry.descriptors.v1` — RDKit 理化描述符 (SDF→TSV)
 
-## RNA 分析
+---
 
-| 能力 ID | 说明 |
-|---------|------|
-| `rna.secondary-structure.v1` | RNA 二级结构预测 (RNAfold) |
-
-## 集合分析
-
-| 能力 ID | 说明 |
-|---------|------|
-| `set.venn.v1` | 韦恩图分析 |
-| `set.upset.v1` | UpSet 交集可视化 |
-
-## 基序分析
-
-| 能力 ID | 说明 |
-|---------|------|
-| `motif.meme.v1` | MEME 从头基序发现 |
-
-## 可视化
-
-| 能力 ID | 说明 |
-|---------|------|
-| `visualize.enrichment.v1` | 富集分析 SVG 图 |
-| `visualize.protein-domain.v1` | 蛋白质结构域 SVG 图 |
-| `visualize.annotation-structure.v1` | 注释结构可视化 |
-| `visualize.motif.v1` | 基序可视化 |
-
-## 数据导出
-
-| 能力 ID | 说明 |
-|---------|------|
-| `export.table.v1` | 结果表导出（CSV/TSV/JSON/JSONL/XLSX） |
+完整命令用法见 [[CLI-Reference|CLI 命令参考]];每项能力的双语详细文档位于仓库 `docs/capabilities/<id>/{en-US,zh-CN}.md`。
