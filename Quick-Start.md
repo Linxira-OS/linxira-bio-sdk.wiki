@@ -2,7 +2,23 @@
 
 ## 1. 安装
 
-### Windows
+### Arch 系 Linux(第一优先平台)
+
+```bash
+git clone https://github.com/Linxira-OS/linxira-bio-sdk.git
+cd linxira-bio-sdk
+cargo build --release -p linxira-bio-cli
+```
+
+### Debian (bookworm)
+
+```bash
+git clone https://github.com/Linxira-OS/linxira-bio-sdk.git
+cd linxira-bio-sdk
+cargo build --release -p linxira-bio-cli
+```
+
+### Windows(开发机)
 
 ```powershell
 # 下载最新 release
@@ -14,13 +30,7 @@ cd linxira-bio-sdk
 cargo build --release -p linxira-bio-cli
 ```
 
-### Debian / Arch Linux
-
-```bash
-git clone https://github.com/Linxira-OS/linxira-bio-sdk.git
-cd linxira-bio-sdk
-cargo build --release -p linxira-bio-cli
-```
+> Linux 为正式工况;Windows 上的构建用于开发与桌面预览。
 
 ## 2. 环境检测
 
@@ -39,10 +49,10 @@ linxira-bio environment audit --json
   "capability": "environment.audit.v1",
   "status": "ok",
   "result": {
-    "platform": {"os": "windows", "arch": "x86_64", "supported": true},
+    "platform": {"os": "linux", "arch": "x86_64", "supported": true},
     "tools": [
-      {"id": "rustc", "display_name": "Rust", "category": "compiler", "available": true, "version": "1.97.1"},
-      {"id": "python", "display_name": "Python", "category": "runtime", "available": true, "version": "3.10.11"},
+      {"id": "rustc", "display_name": "Rust", "category": "compiler", "available": true, "version": "1.101.0"},
+      {"id": "python", "display_name": "Python", "category": "runtime", "available": true, "version": "3.14.7"},
       {"id": "r", "display_name": "R", "category": "runtime", "available": true, "version": "4.6.1"},
       {"id": "samtools", "display_name": "SAMtools", "category": "native-tool", "available": false}
     ]
@@ -77,16 +87,22 @@ linxira-bio sequence stats your_sequences.fa --json
 }
 ```
 
+### 细胞谱系模拟(种子化、字节级可复现)
+
+```bash
+linxira-bio simulate cell lineage.tsv --time 120 --seed 42 --json
+```
+
+同一 seed + 模型 + 选项在任意机器上逐字节复现 TSV 与 JSON 汇总。
+
 ## 4. 导出结果
 
 ```bash
 # 导出为 Excel
 linxira-bio export table result.json result.xlsx
 
-# 导出为 CSV
+# 导出为 CSV / TSV
 linxira-bio export table result.json result.csv
-
-# 导出为 TSV
 linxira-bio export table result.json result.tsv
 ```
 
@@ -99,5 +115,5 @@ cargo run -p linxira-bio-ui
 桌面应用提供 4 步工作流：
 1. **导入数据** — 拖拽或选择文件
 2. **数据检查** — 自动检测格式和统计
-3. **选择分析** — 从 115 项能力中选择
+3. **选择分析** — 从 132 项能力中选择
 4. **查看结果** — 表格、图表、结构查看

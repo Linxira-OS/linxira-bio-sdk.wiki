@@ -2,10 +2,10 @@
 
 ## 产品
 - [[Quick-Start|快速入门]]
-- [[Capabilities|能力目录 (115)]]
+- [[Capabilities|能力目录 (132)]]
 - [[CLI-Reference|CLI 命令参考]]
-- [[Skills|技能包 (35)]]
-- [[Workflow-Packs|工作流包 (5)]]
+- [[Skills|技能包 (46)]]
+- [[Workflow-Packs|工作流包 (12)]]
 - [[Desktop-App|桌面应用]]
 - [[Agent-Integration|Agent 与 SDK 集成]]
 
